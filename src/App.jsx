@@ -16,15 +16,30 @@ function App() {
     );
     const data = await response.json();
     console.log(data);
-    const random = data[Math.floor(Math.random() * data.length)];
+    const filtered = data
+      .filter((c) => !banList.includes(c.region))
+      .filter((c) => !banList.includes(c.capital[0]))
+      .filter(
+        (c) =>
+          !Object.values(c.languages).some((lang) => banList.includes(lang)),
+      );
+
+    const random = filtered[Math.floor(Math.random() * filtered.length)];
     setCountry(random);
+  };
+
+  const addToBanList = (value) => {
+    setBanList([...banList, value]);
+    console.log(banList);
   };
 
   return (
     <>
       <h1 className="projTitle">FlagNerd</h1>
       <div className="countryCard">
-        {country && <CountryCard country={country} />}
+        {country && (
+          <CountryCard country={country} addToBanList={addToBanList} />
+        )}
         <button onClick={getRandomCountry}>Discover a New Country!</button>
       </div>
       <div></div>

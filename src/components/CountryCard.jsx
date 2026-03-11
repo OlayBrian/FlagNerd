@@ -1,4 +1,4 @@
-function CountryCard({ country }) {
+function CountryCard({ country, addToBanList }) {
   return (
     <>
       <div>
@@ -10,10 +10,28 @@ function CountryCard({ country }) {
           alt={country.name.common}
         />
         <div>
-          <p className="countryCaptial">{country.capital[0]}</p>
-          <p className="countryPopulation">{country.population}</p>
-          <p className="countryRegion">{country.region}</p>
-          <p className="countryLanguages">
+          <p
+            onClick={() => addToBanList(country.capital[0])}
+            className="countryCaptial"
+          >
+            {country.capital[0]}
+          </p>
+          <p
+            onClick={() => addToBanList(country.population)}
+            className="countryPopulation"
+          >
+            {country.population}
+          </p>
+          <p
+            onClick={() => addToBanList(country.region)}
+            className="countryRegion"
+          >
+            {country.region}
+          </p>
+          <p
+            onClick={() => addToBanList(country.languages)}
+            className="countryLanguages"
+          >
             Languages: {Object.values(country.languages).join(", ")}
           </p>{" "}
         </div>
