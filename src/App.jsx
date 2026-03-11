@@ -1,35 +1,36 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import "./App.css";
+import CountryCard from "./components/CountryCard.jsx";
+import BanList from "./components/BanList.jsx";
+import CardsSeen from "./components/CardsSeen.jsx";
+
+import { useState } from "react";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [country, setCountry] = useState(null);
+  const [banList, setBanList] = useState([]);
+  const [seenList, setSeenList] = useState([]);
+
+  const getRandomCountry = async () => {
+    const response = await fetch(
+      "https://restcountries.com/v3.1/all?fields=name,capital,population,region,flags,languages",
+    );
+    const data = await response.json();
+    console.log(data);
+    const random = data[Math.floor(Math.random() * data.length)];
+    setCountry(random);
+  };
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+      <h1 className="projTitle">FlagNerd</h1>
+      <div className="countryCard">
+        {country && <CountryCard country={country} />}
+        <button onClick={getRandomCountry}>Discover a New Country!</button>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <div></div>
+      <div></div>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
