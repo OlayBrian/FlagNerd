@@ -10,30 +10,30 @@ function CountryCard({ country, addToBanList }) {
           alt={country.name.common}
         />
         <div>
-          <p
+          <button
             onClick={() => addToBanList(country.capital[0])}
             className="countryCaptial"
           >
             {country.capital[0]}
-          </p>
-          <p
+          </button>
+          <button
             onClick={() => addToBanList(country.population)}
             className="countryPopulation"
           >
             {country.population}
-          </p>
-          <p
+          </button>
+          <button
             onClick={() => addToBanList(country.region)}
             className="countryRegion"
           >
             {country.region}
-          </p>
-          <p
-            onClick={() => addToBanList(country.languages)}
+          </button>
+          <button
+            onClick={() => addToBanList(Object.values(country.languages).join(", "))}
             className="countryLanguages"
           >
             Languages: {Object.values(country.languages).join(", ")}
-          </p>{" "}
+          </button>{" "}
         </div>
       </div>
     </>

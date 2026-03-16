@@ -6,6 +6,7 @@ import CardsSeen from "./components/CardsSeen.jsx";
 import { useState } from "react";
 
 function App() {
+  
   const [country, setCountry] = useState(null);
   const [banList, setBanList] = useState([]);
   const [seenList, setSeenList] = useState([]);
@@ -19,12 +20,13 @@ function App() {
     const filtered = data
       .filter((c) => !banList.includes(c.region))
       .filter((c) => !banList.includes(c.capital[0]))
-      .filter(
-        (c) =>
-          !Object.values(c.languages).some((lang) => banList.includes(lang)),
+      .filter(c => c.languages && !Object.values(c.languages).some(lang => banList.includes(lang))
       );
 
     const random = filtered[Math.floor(Math.random() * filtered.length)];
+    if (country) {
+      setSeenList([...seenList, country])
+}
     setCountry(random);
   };
 
@@ -35,15 +37,21 @@ function App() {
 
   return (
     <>
-      <h1 className="projTitle">FlagNerd</h1>
-      <div className="countryCard">
-        {country && (
-          <CountryCard country={country} addToBanList={addToBanList} />
-        )}
-        <button onClick={getRandomCountry}>Discover a New Country!</button>
+      <div className = "allCards">
+        <h1 className="projTitle">FlagNerd</h1>
+        <div className="countryCard">
+          {country && (
+            <CountryCard country={country} addToBanList={addToBanList} />
+          )}
+          <button onClick={getRandomCountry}>Discover a New Flag!</button>
+        </div>
+        <div className = 'banListCard'>
+          <BanList banList = {banList} />
+        </div>
+        <div className="cardsSeen">
+          <CardsSeen seenList = {seenList}/>
+        </div>
       </div>
-      <div></div>
-      <div></div>
     </>
   );
 }
