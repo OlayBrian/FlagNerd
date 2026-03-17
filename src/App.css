@@ -1,12 +1,91 @@
 #root {
-  max-width: 1280px;
+  width: 100%;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 2rem 5rem;
+  box-sizing: border-box;
+}
+
+
+
+body {
+  background-color: whitesmoke;
+  background-image: url(./assets/background.jpg);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+
+.projTitle{
   text-align: center;
 }
 
 .allCards {
-  justify-content: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
   gap: 20px;
+  width: 100%;
+  height: 800px;
+}
+ 
+
+.countryCard {
+  height: 500px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  text-align: center;
+  flex: 1;
+  max-width: 800px;
+}
+
+.banListCard {
+  height: 500px;
+  overflow-y: scroll;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  width: 250px;
+  text-align: center;
 
 }
+
+.cardsSeen {
+  height: 500px;
+  overflow-y: scroll;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  width: 250px;
+  text-align: center;
+}
+
+.countryImage {
+  width: 300px;
+  height: 200px;
+  object-fit: cover;
+}
+
+button {
+  margin: 5px;
+}
+
+.discoverButton {
+  margin-top: 50px;
+}
+
+.banListCard h2, .cardsSeen h2 {
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 8px;
+}
+
+.projTitle {
+  color: white;
+  font-size: 5rem;
+}
+

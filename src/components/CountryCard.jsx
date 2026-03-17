@@ -1,4 +1,17 @@
 function CountryCard({ country, addToBanList }) {
+
+  const getPopulationRange = (population) => {
+  if (population < 1000) return "Population: Small (< 1,000)"
+  else if (population <= 1000000) return "Population: Medium (< 1,000,000)"
+  else if (population <= 50000000) return "Population: Big (< 50,000,000)"
+  else return "Big (<100,000,000)"
+  };
+
+  const getLanguages = (languages) => {
+  const langs = Object.values(languages)
+  if (langs.length > 2) return langs.slice(0, 2).join(", ") + "..."
+  return langs.join(", ")
+ };
   return (
     <>
       <div>
@@ -10,17 +23,19 @@ function CountryCard({ country, addToBanList }) {
           alt={country.name.common}
         />
         <div>
+          {country.capital[0] && (
           <button
             onClick={() => addToBanList(country.capital[0])}
-            className="countryCaptial"
+            className="countryCapital"
           >
             {country.capital[0]}
-          </button>
+            </button>
+          )}
           <button
-            onClick={() => addToBanList(country.population)}
+            onClick={() => addToBanList(getPopulationRange(country.population))}
             className="countryPopulation"
           >
-            {country.population}
+            {getPopulationRange(country.population)}
           </button>
           <button
             onClick={() => addToBanList(country.region)}
@@ -29,10 +44,10 @@ function CountryCard({ country, addToBanList }) {
             {country.region}
           </button>
           <button
-            onClick={() => addToBanList(Object.values(country.languages).join(", "))}
+            onClick={() => addToBanList(getLanguages(country.languages))}
             className="countryLanguages"
           >
-            Languages: {Object.values(country.languages).join(", ")}
+            Languages: {getLanguages(country.languages)}
           </button>{" "}
         </div>
       </div>

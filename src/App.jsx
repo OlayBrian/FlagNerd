@@ -3,10 +3,13 @@ import CountryCard from "./components/CountryCard.jsx";
 import BanList from "./components/BanList.jsx";
 import CardsSeen from "./components/CardsSeen.jsx";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 function App() {
-  
+
+  useEffect(() => {
+  getRandomCountry();
+    }, []);
   const [country, setCountry] = useState(null);
   const [banList, setBanList] = useState([]);
   const [seenList, setSeenList] = useState([]);
@@ -31,26 +34,33 @@ function App() {
   };
 
   const addToBanList = (value) => {
+    if (banList.includes(value)) return;
     setBanList([...banList, value]);
     console.log(banList);
   };
 
+  const removeFromBanList = (value) => {
+  setBanList(banList.filter(item => item !== value))
+  }; 
+
+
   return (
     <>
+      <h1 className="projTitle">FlagNerd</h1>
       <div className = "allCards">
-        <h1 className="projTitle">FlagNerd</h1>
+        <div className="cardsSeen">
+          <CardsSeen seenList = {seenList}/>
+        </div>
         <div className="countryCard">
           {country && (
             <CountryCard country={country} addToBanList={addToBanList} />
           )}
-          <button onClick={getRandomCountry}>Discover a New Flag!</button>
+          <button className ="discoverButton" onClick={getRandomCountry}>Discover a New Flag!</button>
         </div>
         <div className = 'banListCard'>
-          <BanList banList = {banList} />
+          <BanList banList = {banList} removeFromBanList={removeFromBanList} />
         </div>
-        <div className="cardsSeen">
-          <CardsSeen seenList = {seenList}/>
-        </div>
+        
       </div>
     </>
   );

@@ -1,11 +1,9 @@
-function BanList({ banList }) {
-  
-
+function BanList({ banList, removeFromBanList }) {
   return (
     <div>
       <h2>Ban List</h2>
       {banList.map((item, index) => (
-        <p key={index}>{item}</p>
+        <button key={index} onClick={() => removeFromBanList(item)}>{item}</button>
       ))}
     </div>
   )
